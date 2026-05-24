@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Transaksi extends Model
 {
-    use hashFactory;
+    use HasFactory;
 
     protected $table='transaksis';
     protected $fillable=[

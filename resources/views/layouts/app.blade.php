@@ -1495,10 +1495,7 @@
                 logoutModal.style.display = 'none';
             });
             document.getElementById('confirmLogout').addEventListener('click', () => {
-                showToast('Logout', 'Anda telah keluar dari sistem');
-                setTimeout(() => {
-                    logoutModal.style.display = 'none';
-                }, 1500);
+                document.getElementById('logoutForm').submit();
             });
             
             // Close modals on outside click

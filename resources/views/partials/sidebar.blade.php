@@ -28,14 +28,14 @@
             <div class="nav-title">MAIN MENU</div>
             <ul class="nav-items">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('pages.dashboard') ? 'active' : '' }}"
                         href="{{ route('pages.dashboard') }}">
                         <i class="fas fa-tachometer-alt nav-icon"></i>
                         <span class="nav-text">Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('kendaraan') ? 'active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}"
                         href="{{ route('kendaraan.index') }}">
                         <i class="fas fa-car nav-icon"></i>
                         <span class="nav-text">Mobil</span>
@@ -72,10 +72,13 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" id="logoutBtn">
+                    <a class="nav-link" id="logoutBtn" style="cursor:pointer;">
                         <i class="fas fa-sign-out-alt nav-icon"></i>
                         <span class="nav-text">Logout</span>
                     </a>
+                    <form id="logoutForm" action="{{ route('logout') }}" method="POST" style="display:none;">
+                        @csrf
+                    </form>
                 </li>
             </ul>
         </div>
